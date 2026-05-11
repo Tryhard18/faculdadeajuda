@@ -72,9 +72,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Mobile Menu Toggle
     const menuBtn = document.querySelector('button[aria-label="Menu"]');
     const mobileMenu = document.getElementById('mobile-menu');
-    const menuIcon = menuBtn ? menuBtn.querySelector('i') : null;
     
-    if (menuBtn && mobileMenu && menuIcon) {
+    if (menuBtn && mobileMenu) {
         menuBtn.addEventListener('click', () => {
             const isOpen = mobileMenu.classList.contains('opacity-100');
             
@@ -83,13 +82,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
                 mobileMenu.classList.add('opacity-0', 'pointer-events-none');
                 document.body.style.overflow = '';
-                menuIcon.setAttribute('data-lucide', 'menu');
+                menuBtn.innerHTML = '<i data-lucide="menu" class="w-6 h-6"></i>';
             } else {
                 // Open menu
                 mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
                 mobileMenu.classList.add('opacity-100', 'pointer-events-auto');
                 document.body.style.overflow = 'hidden';
-                menuIcon.setAttribute('data-lucide', 'x');
+                menuBtn.innerHTML = '<i data-lucide="x" class="w-6 h-6"></i>';
             }
             lucide.createIcons();
         });
@@ -101,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
                 mobileMenu.classList.add('opacity-0', 'pointer-events-none');
                 document.body.style.overflow = '';
-                menuIcon.setAttribute('data-lucide', 'menu');
+                menuBtn.innerHTML = '<i data-lucide="menu" class="w-6 h-6"></i>';
                 lucide.createIcons();
             });
         });
